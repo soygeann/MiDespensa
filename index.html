@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbastoApp - Mi Inventario</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <h1>Mi Despensa</h1>
+            <button class="btn-ajustes" id="btn-abrir-ajustes"><i class="fa-solid fa-gear"></i></button>
+        </div>
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-inventario"><i class="fa-solid fa-box"></i> Inventario</button>
+            <button class="tab-btn" id="tab-carrito"><i class="fa-solid fa-shopping-cart"></i> Carrito</button>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="vista-inventario" class="vista-seccion">
+            
+            <div class="nav-filtros" id="barra-filtros">
+                </div>
+
+            <div class="seccion-header">
+                <h2>Productos en Casa</h2>
+                <button class="btn-agregar" id="btn-abrir-modal"><i class="fa-solid fa-plus"></i> Nuevo</button>
+            </div>
+            
+            <div class="grid-productos" id="lista-inventario">
+                </div>
+        </section>
+
+        <section id="vista-carrito" class="vista-seccion hidden">
+            <h2>Lista de Compras</h2>
+            <div class="lista-compras-items" id="lista-carrito-items">
+                </div>
+        </section>
+
+    </main>
+
+    <div class="banner-total" id="banner-total">
+        <div class="total-info">
+            <span>Total Estimado:</span>
+            <span class="total-monto" id="monto-total">$0.00</span>
+        </div>
+        <button class="btn-finalizar" id="btn-finalizar-compra"><i class="fa-solid fa-check-double"></i> Listo, Comprado</button>
+    </div>
+
+    <div class="modal hidden" id="modal-producto">
+        <div class="modal-content">
+            <h3 id="modal-titulo">Añadir Producto</h3>
+            <form id="form-producto">
+                <input type="hidden" id="prod-id-edicion">
+                
+                <input type="text" id="prod-nombre" placeholder="Nombre del producto" required>
+                <input type="number" id="prod-precio" placeholder="Precio estimado ($)" step="0.01" required>
+                <input type="number" id="prod-cantidad" placeholder="Cantidad inicial en casa" min="0" value="0">
+                
+                <select id="prod-categoria" required>
+                    </select>
+                
+                <div class="modal-acciones">
+                    <button type="button" class="btn-eliminar hidden" id="btn-eliminar-prod" style="background-color: var(--color-peligro); color: white; flex: 1;">
+                        <i class="fa-solid fa-trash-can"></i> Eliminar
+                    </button>
+                    
+                    <button type="button" class="btn-cancelar" id="btn-cerrar-modal" style="flex: 1;">Cancelar</button>
+                    <button type="submit" class="btn-guardar" id="btn-guardar-texto" style="flex: 1;">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="modal-ajustes">
+        <div class="modal-content">
+            <h3>Ajustes de la App</h3>
+            <hr style="margin-bottom: 12px; border: 0; border-top: 1px solid #eee;">
+            <h4>Añadir Nueva Categoría</h4>
+            <form id="form-categoria" style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+                <input type="text" id="cat-id" placeholder="ID de categoría (Ej: mascotas, licores)" required>
+                <input type="text" id="cat-nombre" placeholder="Nombre visible (Ej: 🐶 Mascotas)" required>
+                <div class="modal-acciones">
+                    <button type="button" class="btn-cancelar" id="btn-cerrar-ajustes">Cerrar</button>
+                    <button type="submit" class="btn-guardar">Crear Categoría</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
